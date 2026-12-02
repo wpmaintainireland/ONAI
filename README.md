@@ -22,7 +22,7 @@ It's one HTML file. No framework, no build step, no `node_modules` black hole �
 | 💶 **Pricing** | Two plans, no surprises |
 | ⭐ **Stories** | Results from real clients |
 | ❓ **FAQ** | CRM integrations, build time, cost and more |
-| 📞 **Book** | Free 20-minute call |
+| 📞 **Book** | Free 30-minute call |
 
 ---
 
