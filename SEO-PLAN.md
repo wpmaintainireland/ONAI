@@ -38,7 +38,7 @@ Placeholders found:
 ## Phase 1: Questions only you can answer ⚠️
 
 1. Is the primary goal booked calls, traffic or authority?
-2. Is the UK in scope? The homepage says "Ireland and the UK", but the schema says `IE`.
+2. ~~Is the UK in scope?~~ Decided: Ireland only. The homepage and the schema (`IE`) now agree.
 3. Which sectors come first? Examples: hospitality, clinics, trades, estate agents, professional services.
 4. Which CRMs and calendars have you actually integrated? Blog posts can only name confirmed tools.
 5. Do you have real assets? Think demo video, client results, testimonials or real prices.
