@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agents That Automate Back-Office Work | ONAI</title>
-<meta name="description" content="AI voice, chat and automation agents that answer calls, qualify leads and book appointments. Live in weeks. Book a free 20-minute call.">
+<meta name="description" content="AI voice, chat and automation agents that answer calls, qualify leads and book appointments. Live in weeks. Book a free 30-minute call.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://onai.ie/">
 <meta name="theme-color" content="#051D43">
@@ -148,7 +148,8 @@
 
   /* Hero */
   .hero { padding: clamp(3rem, 7vw, 5rem) 0 2rem; text-align: center; }
-  .stars { color: var(--star); letter-spacing: .15em; font-size: 1.1rem; margin-bottom: .75rem; }
+  .stars { color: var(--star); letter-spacing: .15em; font-size: 1.1rem; margin-bottom: .25rem; }
+  .stars-note { font-size: .9rem; font-weight: 500; color: var(--muted); margin-bottom: 1rem; }
   .hero .sub { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--muted); max-width: 46ch; margin: 0 auto 1.75rem; }
   .hero-video { display: block; width: 100%; max-width: 860px; aspect-ratio: 16 / 9; margin: 2.75rem auto 0; border-radius: var(--radius); background: var(--brand); box-shadow: 0 20px 50px -20px rgba(5,29,67,.35); }
   .hero-video a { color: #fff; }
@@ -212,6 +213,7 @@
   .band h2 { color: #fff; }
   .band p { color: #d8d8e0; max-width: 56ch; margin-inline: auto; }
   .band .btn--ghost { background: transparent; color: #fff; border-color: #555; }
+  .cal-embed { background: #fff; border-radius: var(--radius); margin: 2rem auto 1.5rem; padding: .5rem; max-width: 900px; }
 
   /* FAQ */
   .faq { max-width: 760px; margin: 2.5rem auto 0; }
@@ -272,10 +274,11 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <p class="stars" aria-hidden="true">★★★★★</p>
-      <h1 id="hero-title">Automate the admin your team hates. Save 10+ hours a week.</h1>
-      <p class="sub">We build AI agents that answer calls, qualify leads and book appointments, so you can spend your time on the work that grows the business. Live in weeks, not months.</p>
+      <p class="stars-note">Trusted by Team Leaders in Ireland &amp; Worldwide</p>
+      <h1 id="hero-title">Automate back-office tasks, Save hours every day</h1>
+      <p class="sub">We build AI tools that plug into your existing systems and automate the work your team shouldn't be doing.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="#book">Book a free 20-minute call</a>
+        <a class="btn btn--primary" href="#book">Book a free 30-minute call</a>
         <a class="btn btn--ghost" href="#solutions">See how it works</a>
       </div>
       <p class="microcopy">Free to book. No obligation.</p>
@@ -295,7 +298,7 @@
 
       <!-- Social proof -->
       <section aria-labelledby="proof-title" style="margin-top:2.75rem">
-        <h2 id="proof-title" class="proof-label" style="font-size:1rem;font-weight:500">Trusted by [N] businesses across Ireland and the UK</h2>
+        <h2 id="proof-title" class="proof-label" style="font-size:1rem;font-weight:500">Trusted by [N] businesses across Ireland</h2>
         <ul class="logos" aria-label="Client logos">
           <li>Client A</li><li>Client B</li><li>Client C</li><li>Client D</li><li>Client E</li>
         </ul>
@@ -544,11 +547,25 @@
     <div class="wrap">
       <div class="band">
         <h2 id="cta-title">Ready to stop doing it by hand?</h2>
-        <p>Book a free 20-minute call. We will show you where automation saves the most time, and tell you honestly if it is not worth it for you.</p>
-        <div class="btn-row">
-          <a class="btn btn--cta" href="https://onai.ie/book">Book a free call</a>
-          <a class="btn btn--ghost" href="mailto:hello@onai.ie">Email us instead</a>
+        <p>Book a free 30-minute call. We will show you where automation saves the most time, and tell you honestly if it is not worth it for you.</p>
+        <div class="cal-embed">
+          <div id="my-cal-inline-30min" style="width:100%;min-height:640px"></div>
         </div>
+        <div class="btn-row">
+          <a class="btn btn--ghost" href="mailto:hello@onai.ie">Prefer email? Write to us instead</a>
+        </div>
+        <script type="text/javascript">
+          (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+          Cal("init", "30min", {origin:"https://app.cal.com"});
+          Cal.config = Cal.config || {};
+          Cal.config.forwardQueryParams = true;
+          Cal.ns["30min"]("inline", {
+            elementOrSelector:"#my-cal-inline-30min",
+            config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+            calLink: "onaiireland/30min",
+          });
+          Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+        </script>
       </div>
     </div>
   </section>
