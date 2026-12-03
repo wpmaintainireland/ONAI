@@ -281,10 +281,18 @@
       </div>
       <p class="microcopy">Free to book. No obligation.</p>
 
-      <video class="hero-video" controls playsinline preload="metadata" aria-label="ONAI 60-second video">
+      <video class="hero-video" autoplay muted loop controls playsinline preload="metadata" aria-label="ONAI 60-second video">
         <source src="assets/onai-header-60s.mp4" type="video/mp4">
         <a href="assets/onai-header-60s.mp4">Watch the 60-second video</a>
       </video>
+      <script>
+        // Visitors who ask for reduced motion get a paused video they can start themselves.
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var heroVideo = document.querySelector('.hero-video');
+          heroVideo.autoplay = false;
+          heroVideo.pause();
+        }
+      </script>
 
       <!-- Social proof -->
       <section aria-labelledby="proof-title" style="margin-top:2.75rem">
