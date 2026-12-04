@@ -554,16 +554,31 @@
           <a class="btn btn--ghost" href="mailto:hello@onai.ie">Prefer email? Write to us instead</a>
         </div>
         <script type="text/javascript">
-          (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-          Cal("init", "30min", {origin:"https://app.cal.com"});
-          Cal.config = Cal.config || {};
-          Cal.config.forwardQueryParams = true;
-          Cal.ns["30min"]("inline", {
-            elementOrSelector:"#my-cal-inline-30min",
-            config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
-            calLink: "onaiireland/30min",
-          });
-          Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+          // The calendar is heavy, so it only loads when the visitor gets close to this section.
+          (function () {
+            function loadCal() {
+              (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+              Cal("init", "30min", {origin:"https://app.cal.com"});
+              Cal.config = Cal.config || {};
+              Cal.config.forwardQueryParams = true;
+              Cal.ns["30min"]("inline", {
+                elementOrSelector:"#my-cal-inline-30min",
+                config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+                calLink: "onaiireland/30min",
+              });
+              Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+            }
+
+            var target = document.getElementById("my-cal-inline-30min");
+            if (!("IntersectionObserver" in window)) { loadCal(); return; }
+            var observer = new IntersectionObserver(function (entries) {
+              if (entries.some(function (e) { return e.isIntersecting; })) {
+                observer.disconnect();
+                loadCal();
+              }
+            }, { rootMargin: "600px 0px" });
+            observer.observe(target);
+          })();
         </script>
       </div>
     </div>
