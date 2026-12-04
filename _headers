@@ -1,0 +1,5 @@
+# Cloudflare response headers.
+# Images and video are cached for 30 days. If you replace a file, give it a new name
+# so returning visitors get the new version.
+/assets/*
+  Cache-Control: public, max-age=2592000
