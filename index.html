@@ -249,13 +249,8 @@
     * { transition: none !important; }
   }
 </style>
+<script defer src="/analytics.js"></script>
 </head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-K7T0GKZXT4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -577,6 +572,13 @@
                 calLink: "onaiireland/30min",
               });
               Cal.ns["30min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+              // Count each booked discovery call in Google Analytics (only sent if the visitor accepted cookies).
+              Cal.ns["30min"]("on", {
+                action: "bookingSuccessfulV2",
+                callback: function () {
+                  if (window.gtag) gtag("event", "generate_lead", { method: "cal_com_booking", value: 0, currency: "EUR" });
+                }
+              });
             }
 
             var target = document.getElementById("my-cal-inline-30min");
@@ -611,6 +613,7 @@
           <li><a href="#faq">FAQ</a></li>
           <li><a href="/terms">Terms of service</a></li>
           <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="#" data-cookie-settings>Cookie settings</a></li>
           <li><a href="https://www.linkedin.com/company/onai" rel="noopener">LinkedIn</a></li>
         </ul>
       </nav>
